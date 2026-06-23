@@ -1,0 +1,376 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #172b4d;
+  background: #f2f4f7;
+}
+
+.add-sale-page {
+  padding: 24px;
+  min-height: 100vh;
+  background-color: #f2f4f7;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(16, 24, 40, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  margin: 8px 0 0;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.button {
+  border: none;
+  outline: none;
+  padding: 12px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  background: #0f5bff;
+  color: #ffffff;
+  min-width: 130px;
+}
+
+.button-secondary {
+  background: #e5e7eb;
+  color: #1f2937;
+  min-width: 130px;
+}
+
+.error-banner {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  border-left: 4px solid #dc2626;
+}
+
+.form-card {
+  padding: 24px;
+}
+
+.payment-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 28px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s ease;
+}
+
+.tab-button:hover {
+  color: #1f2937;
+}
+
+.tab-button.active {
+  color: #0f5bff;
+  border-bottom-color: #0f5bff;
+}
+
+.form-section,
+.items-section,
+.terms-section {
+  margin-bottom: 28px;
+}
+
+.form-section h2,
+.items-section h2 {
+  margin: 0 0 16px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-group select,
+.form-group input,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.form-group input:read-only {
+  background: #f9fafb;
+  color: #9ca3af;
+}
+
+.form-group select:focus,
+.form-group input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #0f5bff;
+  box-shadow: 0 0 0 3px rgba(15, 91, 255, 0.1);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+
+.items-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px;
+}
+
+.items-table th,
+.items-table td {
+  padding: 14px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.items-table th {
+  background: #f9fafb;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.items-table td {
+  color: #1f2937;
+  font-size: 14px;
+}
+
+.items-table input,
+.items-table select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 13px;
+}
+
+.items-table input:focus,
+.items-table select:focus {
+  outline: none;
+  border-color: #0f5bff;
+}
+
+.items-table td.amount {
+  font-weight: 600;
+  color: #111827;
+}
+
+.add-row-button {
+  color: #0f5bff;
+  font-size: 14px;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 12px;
+}
+
+.add-row-button:hover {
+  text-decoration: underline;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(220, 38, 38, 0.24);
+  background: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.icon-button:hover {
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.icon-button svg {
+  width: 16px;
+  height: 16px;
+  fill: #dc2626;
+}
+
+.totals-section {
+  background: #f9fafb;
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+.totals-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.total-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.total-item.highlight {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #0f5bff;
+}
+
+.total-item .label {
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.total-item .value {
+  color: #111827;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.total-item.highlight .value {
+  color: #0f5bff;
+}
+
+.terms-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.terms-section label {
+  color: #4b5563;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+@media (max-width: 1024px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .totals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 780px) {
+  .add-sale-page {
+    padding: 16px;
+  }
+
+  .form-card,
+  .page-header {
+    padding: 16px;
+  }
+
+  .items-table th,
+  .items-table td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .totals-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .button {
+    width: 100%;
+  }
+}

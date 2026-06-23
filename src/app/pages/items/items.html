@@ -1,0 +1,41 @@
+<!-- <h2>Add Product</h2>
+
+<input
+  type="text"
+  [(ngModel)]="productName"
+  placeholder="Enter Product Name">
+
+<button (click)="saveProduct()">
+  Save
+</button> -->
+
+<h2>Add Product</h2>
+
+<input
+  type="text"
+  [(ngModel)]="productName"
+  placeholder="Enter Product Name">
+
+<button (click)="saveProduct()">
+  Save
+</button>
+
+<hr>
+
+<h2>Product List</h2>
+
+<table border="1">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Product Name</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let product of products">
+      <td>{{ product.productId }}</td>
+      <td>{{ product.productName }}</td>
+    </tr>
+  </tbody>
+</table>

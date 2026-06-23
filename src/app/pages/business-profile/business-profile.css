@@ -1,0 +1,18 @@
+.business-profile-form {
+  display: grid;
+  gap: 10px;
+  max-width: 500px;
+}
+
+.business-profile-form input,
+.business-profile-form textarea {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.business-profile-form button {
+  width: fit-content;
+  padding: 10px 16px;
+  cursor: pointer;
+}

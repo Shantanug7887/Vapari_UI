@@ -1,0 +1,112 @@
+<section class="sales-page">
+  <div class="page-header card">
+    <div>
+      <p class="eyebrow">Sales</p>
+      <h1>{{ title }}</h1>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="button button-danger" (click)="addSale()">Add Sale</button>
+      <button type="button" class="button button-primary" (click)="addPurchase()">Add Purchase</button>
+    </div>
+  </div>
+
+  <section class="filter-panel card">
+    <div class="filter-row">
+      <div class="filter-group">
+        <label>Sale Invoice</label>
+        <select [(ngModel)]="selectedInvoice">
+          <option *ngFor="let option of invoiceOptions" [value]="option">{{ option }}</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Date</label>
+        <input type="date" [(ngModel)]="selectedDate">
+      </div>
+
+      <div class="filter-group">
+        <label>All Firms</label>
+        <select [(ngModel)]="selectedFirm">
+          <option *ngFor="let firm of firmOptions" [value]="firm">{{ firm }}</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>All Users</label>
+        <select [(ngModel)]="selectedUser">
+          <option *ngFor="let user of userOptions" [value]="user">{{ user }}</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="summary-grid">
+    <article class="summary-card card">
+      <p class="summary-label">Total Sales Amount</p>
+      <p class="summary-value">₹ {{ totalSalesAmount | number:'1.0-0' }}</p>
+    </article>
+
+    <article class="summary-card card">
+      <p class="summary-label">Received Amount</p>
+      <p class="summary-value">₹ {{ receivedAmount | number:'1.0-0' }}</p>
+    </article>
+
+    <article class="summary-card card">
+      <p class="summary-label">Balance Amount</p>
+      <p class="summary-value">₹ {{ balanceAmount | number:'1.0-0' }}</p>
+    </article>
+  </section>
+
+  <section class="transaction-card card">
+    <div class="table-header">
+      <h2>Transactions</h2>
+      <span class="table-note">Recent sales invoice activity</span>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Invoice No</th>
+            <th>Party Name</th>
+            <th>Transaction Type</th>
+            <th>Payment Type</th>
+            <th>Amount</th>
+            <th>Balance</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of transactions">
+            <td>{{ item.date }}</td>
+            <td>{{ item.invoiceNo }}</td>
+            <td>{{ item.partyName }}</td>
+            <td>{{ item.transactionType }}</td>
+            <td>{{ item.paymentType }}</td>
+            <td>₹ {{ item.amount | number:'1.0-0' }}</td>
+            <td>₹ {{ item.balance | number:'1.0-0' }}</td>
+            <td>
+              <span class="status-chip" [ngClass]="getStatusClass(item.status)">
+                {{ item.status }}
+              </span>
+            </td>
+            <td class="actions">
+              <button type="button" class="icon-button" aria-label="View invoice">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-7 0-9.9 5.4-10 5.6a1 1 0 000 .8C2.1 12.6 5 18 12 18s9.9-5.4 10-5.6a1 1 0 000-.8C21.9 10.4 19 5 12 5zm0 11a4 4 0 110-8 4 4 0 010 8z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>
+              </button>
+              <button type="button" class="icon-button" aria-label="Edit invoice">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.3V20h2.7l8.4-8.4-2.7-2.7L4 17.3zm14.7-9.9c.4-.4.4-1 0-1.4l-2.7-2.7a1 1 0 00-1.4 0l-1.8 1.8 4.1 4.1 1.8-1.8z"></path></svg>
+              </button>
+              <button type="button" class="icon-button delete" aria-label="Delete invoice">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12v13H6V7zm5 9h2v-7h-2v7zm-4 0h2v-7H7v7zm10-11h-3.5l-1-1h-5l-1 1H6v2h12V5z"></path></svg>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

@@ -1,0 +1,185 @@
+<section class="add-sale-page">
+  <div class="page-header card">
+    <div>
+      <p class="eyebrow">Sales</p>
+      <h1>Add Sale Invoice</h1>
+    </div>
+    <button type="button" class="button button-secondary" (click)="goBack()">Back to List</button>
+  </div>
+
+  <div *ngIf="error" class="error-banner">
+    {{ error }}
+  </div>
+
+  <div class="form-card card">
+    <div class="payment-tabs">
+      <button 
+        type="button" 
+        class="tab-button" 
+        [class.active]="paymentType === 'Sale'"
+        (click)="setPaymentType('Sale')">
+        Sale
+      </button>
+      <button 
+        type="button" 
+        class="tab-button" 
+        [class.active]="paymentType === 'Credit'"
+        (click)="setPaymentType('Credit')">
+        Credit
+      </button>
+      <button 
+        type="button" 
+        class="tab-button" 
+        [class.active]="paymentType === 'Cash'"
+        (click)="setPaymentType('Cash')">
+        Cash
+      </button>
+    </div>
+
+    <div class="form-section">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Customer *</label>
+          <select [(ngModel)]="sale.customerName" class="required">
+            <option value="">Select Customer</option>
+            <option *ngFor="let customer of customers" [value]="customer.customerName || customer.name">
+              {{ customer.customerName || customer.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Phone No</label>
+          <input 
+            type="text" 
+            [(ngModel)]="sale.phoneNumber" 
+            placeholder="Phone Number"
+            readonly>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Invoice Date</label>
+          <input 
+            type="date" 
+            [(ngModel)]="sale.invoiceDate">
+        </div>
+      </div>
+    </div>
+
+    <div class="items-section">
+      <h2>Items</h2>
+      <div class="table-scroll">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>QTY</th>
+              <th>Unit</th>
+              <th>Price/Unit (Without Tax)</th>
+              <th>Discount</th>
+              <th>Tax</th>
+              <th>Amount</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let item of sale.items; let i = index">
+              <td>
+                <select [(ngModel)]="item.itemName" (change)="onItemChange(item)">
+                  <option value="">Select Item</option>
+                  <option *ngFor="let prod of items" [value]="prod.productName">
+                    {{ prod.productName }}
+                  </option>
+                </select>
+              </td>
+              <td>
+                <input 
+                  type="number" 
+                  [(ngModel)]="item.quantity" 
+                  (change)="onItemChange(item)"
+                  min="1">
+              </td>
+              <td>
+                <select [(ngModel)]="item.unit" (change)="onItemChange(item)">
+                  <option *ngFor="let unit of units" [value]="unit">{{ unit }}</option>
+                </select>
+              </td>
+              <td>
+                <input 
+                  type="number" 
+                  [(ngModel)]="item.pricePerUnit" 
+                  (change)="onItemChange(item)"
+                  min="0">
+              </td>
+              <td>
+                <input 
+                  type="number" 
+                  [(ngModel)]="item.discount" 
+                  (change)="onItemChange(item)"
+                  min="0">
+              </td>
+              <td>
+                <input 
+                  type="number" 
+                  [(ngModel)]="item.tax" 
+                  (change)="onItemChange(item)"
+                  min="0">
+              </td>
+              <td class="amount">₹ {{ item.amount | number:'1.0-0' }}</td>
+              <td>
+                <button 
+                  type="button" 
+                  class="icon-button delete" 
+                  (click)="removeItemRow(i)"
+                  aria-label="Remove item">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12v13H6V7zm5 9h2v-7h-2v7zm-4 0h2v-7H7v7zm10-11h-3.5l-1-1h-5l-1 1H6v2h12V5z"></path></svg>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <button type="button" class="add-row-button" (click)="addItemRow()">+ ADD ROW</button>
+    </div>
+
+    <div class="totals-section">
+      <div class="totals-grid">
+        <div class="total-item">
+          <span class="label">Total</span>
+          <span class="value">₹ {{ sale.totalAmount | number:'1.0-0' }}</span>
+        </div>
+        <div class="total-item">
+          <span class="label">Discount</span>
+          <span class="value">₹ {{ sale.totalDiscount | number:'1.0-0' }}</span>
+        </div>
+        <div class="total-item">
+          <span class="label">Tax</span>
+          <span class="value">₹ {{ sale.totalTax | number:'1.0-0' }}</span>
+        </div>
+        <div class="total-item highlight">
+          <span class="label">Grand Total</span>
+          <span class="value">₹ {{ sale.grandTotal | number:'1.0-0' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="terms-section">
+      <label>Terms & Conditions / Notes</label>
+      <textarea [(ngModel)]="sale.notes" rows="4" placeholder="Add any additional notes or terms..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="button button-secondary" (click)="goBack()">Cancel</button>
+      <button 
+        type="button" 
+        class="button button-primary" 
+        (click)="saveSale()"
+        [disabled]="isLoading">
+        {{ isLoading ? 'Saving...' : 'Save Sale' }}
+      </button>
+    </div>
+  </div>
+</section>

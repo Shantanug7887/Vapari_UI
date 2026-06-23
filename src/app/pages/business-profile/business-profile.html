@@ -1,0 +1,14 @@
+<h2>Business Profile</h2>
+
+<div class="business-profile-form">
+  <input type="text" placeholder="Business Name" [(ngModel)]="profile.businessName">
+  <input type="text" placeholder="Phone Number" [(ngModel)]="profile.phoneNumber">
+  <input type="text" placeholder="GST Number" [(ngModel)]="profile.gstNumber">
+  <input type="email" placeholder="Email" [(ngModel)]="profile.email">
+  <input type="text" placeholder="Business Type" [(ngModel)]="profile.businessType">
+  <input type="text" placeholder="State" [(ngModel)]="profile.state">
+  <input type="text" placeholder="Pincode" [(ngModel)]="profile.pincode">
+  <textarea rows="4" placeholder="Address" [(ngModel)]="profile.address"></textarea>
+
+  <button (click)="saveProfile()">Save Profile</button>
+</div>
